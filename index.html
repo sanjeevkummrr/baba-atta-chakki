@@ -33,11 +33,11 @@
 <section id="home" class="hero">
     <div class="hero-content">
         <span class="eyebrow">🌾 Chakki Fresh Every Day</span>
-        <h2>Freshly Ground Atta Delivered to Your Doorstep</h2>
+        <h2>Freshly Grinded Atta Delivered to Your Doorstep</h2>
         <p>Premium grains, traditional milling and convenient home delivery from Baba Atta Chakki.</p>
         <div class="hero-actions">
-            <a href="#products" class="primary-btn">Explore Products</a>
-            <a href="#contact" class="secondary-btn">Contact Us</a>
+             <a href="#products" class="primary-btn">Explore Products</a>
+             <a href="#contact" class="secondary-btn">Contact Us</a>
         </div>
         <div class="hero-features">
             <span>🌾 100% Natural</span>
@@ -89,7 +89,38 @@
         <article><span>🚚</span><h3>Local Delivery</h3><p>Order online and send your details through WhatsApp.</p></article>
     </div>
 </section>
+<!-- OWNER'S MESSAGE -->
 
+<section class="owner-note-teaser">
+
+    <div class="owner-note-inner">
+
+        <div class="owner-note-content">
+
+            <span class="owner-note-label">
+                🌾 हमारी सोच
+            </span>
+
+            <h2>
+                एक खास संदेश हमारे संचालक की ओर से
+            </h2>
+
+            <p>
+                शुद्ध और पौष्टिक आटा हमारे लिए सिर्फ एक उत्पाद नहीं,
+                बल्कि आपके परिवार की सेहत और विश्वास से जुड़ी जिम्मेदारी है।
+            </p>
+            <button class="owner-note-btn" onclick="openOwnerNote()">
+              पूरा संदेश पढ़ें <span>→</span>
+             </button>
+        </div>
+
+        <div class="owner-note-icon">
+            🌾
+        </div>
+
+    </div>
+
+</section>
 
 <section id="reviews" class="reviews-section">
     <div class="section-heading">
@@ -179,6 +210,172 @@
 </aside>
 
 <div id="toast-container"></div>
+
+<!-- OWNER'S NOTE POPUP START -->
+
+<div id="ownerNoteModal" class="owner-modal">
+
+    <div class="owner-modal-box">
+
+        <button class="owner-close" onclick="closeOwnerNote()">×</button>
+
+        <div class="owner-note-title">
+            <div class="owner-wheat">🌾</div>
+
+            <div>
+                <h2>बाबा आटा चक्की</h2>
+                <p>एक संदेश हमारे आदरणीय उपभोक्ताओं के नाम</p>
+            </div>
+        </div>
+
+        <div class="owner-divider"></div>
+
+        <div class="owner-note-text">
+
+            <p><strong>आदरणीय उपभोक्ता,</strong></p>
+
+            <p>सादर नमन।</p>
+
+            <p><strong>बंधुओ,</strong></p>
+
+            <p>
+                आपके दैनिक उपयोग में आने वाली एक बहुत ही महत्वपूर्ण खाद्य वस्तु
+                के बारे में जानकारी साझा करना चाहता हूँ। उम्मीद है इसे पढ़ने और
+                समझने में आप अपना थोड़ा कीमती समय जरूर देंगे।
+            </p>
+
+            <p>
+                एक मुख्य खाद्य पदार्थ जो आप प्रतिदिन उपयोग करते हैं, वह है
+                <strong>गेहूँ का आटा</strong>, जिसमें निम्न तीन भागों का होना
+                अति आवश्यक है।
+            </p>
+
+            <div class="owner-points">
+
+                <div class="owner-point">
+                    <span>1</span>
+
+                    <div>
+                        <h3>एंडो स्पर्म यानी गेहूँ का गुदा</h3>
+
+                        <p>
+                            यह अनाज का सबसे बड़ा हिस्सा है जो मुख्य रूप से
+                            कार्बोहाइड्रेट से बना होता है और हमें स्टार्च युक्त
+                            भोजन प्रदान करता है।
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="owner-point">
+                    <span>2</span>
+
+                    <div>
+                        <h3>रोगाणु (जर्म) यानी गेहूँ का भ्रूण</h3>
+
+                        <p>
+                            यह हमें स्वस्थ वसा और विटामिन प्रदान करता है।
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="owner-point">
+                    <span>3</span>
+
+                    <div>
+                        <h3>चोकर (ब्रेन) यानी गेहूँ की बाहरी परत</h3>
+
+                        <p>
+                            यह फाइबर से भरपूर है और पाचन क्रिया को दुरुस्त
+                            रखने में सहायक होता है।
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="owner-section">
+
+                <h3>विशेष</h3>
+
+                <p>
+                    सिर्फ एंडोस्पर्म यानी सिर्फ गेहूँ के गुदा से निर्मित
+                    सफेद आटा बनाने की रिफाइनिंग प्रक्रिया में आटे से पोषक
+                    तत्वों, विटामिन और खनिज के निकल जाने तथा अधिक दिनों तक
+                    आटा सुरक्षित रखने के लिए रसायनों द्वारा प्रिजर्वेटिव्स
+                    का छिड़काव स्वास्थ्य के लिए हानिकारक हो सकता है।
+                </p>
+
+            </div>
+
+
+            <div class="owner-section">
+
+                <h3>निष्कर्ष</h3>
+
+                <p>
+                    एंडो स्पर्म, रोगाणु (भ्रूण), तथा चोकरयुक्त साबुत गेहूँ का
+                    आटा, यानी सम्पूर्ण गेहूँ का आटा ही अच्छे स्वास्थ्य के लिए
+                    बेहतर होता है।
+                </p>
+
+            </div>
+
+
+            <p>
+                हमारे यहाँ आधुनिक मशीन के द्वारा पीसा गया तीनों घटकों से युक्त
+                लोकल बाजार का गेहूँ तथा मध्य प्रदेश के शरबती गेहूँ का आटा
+                उचित कीमतों पर उपलब्ध है।
+            </p>
+
+
+            <p>
+                साथ ही हमारे यहाँ ग्राहकों से आया गेहूँ भी इसी आधुनिक मशीन
+                से पीसा जाता है और उस आटे में भी उपरोक्त तीनों गुण मौजूद रहते हैं।
+            </p>
+
+
+            <p>
+                मुझे उम्मीद है कि आप एक बार हमारे यहाँ आकर इस आटा चक्की के
+                द्वारा पिसाई की पूर्ण जानकारी प्राप्त हेतु मुझे एक मौका
+                अवश्य देंगे।
+            </p>
+
+
+            <p class="owner-thanks">
+                कष्ट के लिए धन्यवाद!
+            </p>
+
+
+            <div class="owner-signature">
+
+                <p>भवदीय</p>
+
+                <strong>रामफेर प्रजापति</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="owner-note-footer">
+
+            <span>🌾</span>
+
+            <p>शुद्धता • ताजगी • विश्वास</p>
+
+            <span>🌾</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- OWNER'S NOTE POPUP END -->
+
 
 <footer>
     <p>© <span id="year"></span> Baba Atta Chakki. All Rights Reserved.</p>
