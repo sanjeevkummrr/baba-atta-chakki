@@ -591,3 +591,49 @@ function submitReview() {
     renderReviews();
     showToast("Thank you for your review ⭐");
 }
+/* ================================
+   OWNER'S NOTE POPUP
+================================ */
+
+function openOwnerNote() {
+
+    const modal = document.getElementById("ownerNoteModal");
+
+    modal.style.display = "flex";
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeOwnerNote() {
+
+    const modal = document.getElementById("ownerNoteModal");
+
+    modal.style.display = "none";
+
+    document.body.style.overflow = "";
+}
+
+
+/* Close when clicking outside */
+
+window.addEventListener("click", function(event) {
+
+    const modal = document.getElementById("ownerNoteModal");
+
+    if (event.target === modal) {
+        closeOwnerNote();
+    }
+
+});
+
+
+/* Close with ESC */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeOwnerNote();
+    }
+
+});
