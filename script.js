@@ -142,6 +142,7 @@ const PRODUCTS = [
 
 let cart = loadJSON("babaAttaCart", []);
 let selectedPrices = {};
+let activeCategory = "all";
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -150,9 +151,12 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProducts();
     renderCart();
     loadSavedAddress();
+    renderReviews();
+    setupMobileNav();
+    setupHeaderEffects();
+    setupReveal();
 
     document.getElementById("product-search").addEventListener("input", renderProducts);
-    document.getElementById("category-filter").addEventListener("change", renderProducts);
     document.getElementById("sort-products").addEventListener("change", renderProducts);
 
     document.getElementById("cart-trigger").addEventListener("click", openCart);
@@ -167,27 +171,39 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("order-success").hidden = true;
         document.getElementById("products").scrollIntoView({behavior: "smooth"});
     });
-    renderReviews();
 
     document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeCart();
+        if (e.key === "Escape") {
+            closeCart();
+            closeMobileNav();
+        }
     });
 });
 
 function buildCategories() {
-    const select = document.getElementById("category-filter");
-    [...new Set(PRODUCTS.map(p => p.category))].sort().forEach(category => {
-        const option = document.createElement("option");
-        option.value = category;
-        option.textContent = category;
-        select.appendChild(option);
+    const wrap = document.getElementById("category-chips");
+    if (!wrap) return;
+
+    const categories = ["all", ...([...new Set(PRODUCTS.map(p => p.category))].sort())];
+    wrap.innerHTML = categories.map(category => `
+        <button type="button" class="chip${category === activeCategory ? " active" : ""}" data-category="${escapeAttr(category)}">
+            ${category === "all" ? "All Products" : escapeHTML(category)}
+        </button>
+    `).join("");
+
+    wrap.addEventListener("click", event => {
+        const chip = event.target.closest(".chip");
+        if (!chip) return;
+        activeCategory = chip.dataset.category;
+        wrap.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+        renderProducts();
     });
 }
 
 function renderProducts() {
     const container = document.getElementById("product-container");
     const query = document.getElementById("product-search").value.trim().toLowerCase();
-    const category = document.getElementById("category-filter").value;
+    const category = activeCategory;
     const sort = document.getElementById("sort-products").value;
 
     let products = PRODUCTS.filter(product => {
@@ -205,14 +221,22 @@ function renderProducts() {
 
     container.innerHTML = products.map(product => createProductCard(product)).join("");
     document.getElementById("no-products").hidden = products.length !== 0;
+
+    const countEl = document.getElementById("product-count");
+    if (countEl) {
+        countEl.textContent = `Showing ${products.length} of ${PRODUCTS.length} products`;
+    }
 }
 
 function createProductCard(product) {
     const selected = selectedPrices[product.id] ?? product.prices.find(p => p.label === "1 KG") ?? product.prices[0];
 
+    const productName = escapeHTML(product.name || product.title || product.productName || "Baba Atta Product");
+
     return `
         <article class="product-card">
             <div class="product-image-wrap">
+                <span class="category-badge">${escapeHTML(product.category)}</span>
                 <img src="Images/${escapeAttr(product.image)}"
                      alt="${escapeAttr(product.name)}"
                      loading="lazy"
@@ -221,8 +245,7 @@ function createProductCard(product) {
             </div>
 
             <div class="product-info">
-                <span class="category-badge">${escapeHTML(product.category)}</span>
-                <h3>${escapeHTML(product.name || product.title || product.productName || "Baba Atta Product")}</h3>
+                <h3>${productName}</h3>
                 <p>${escapeHTML(product.description)}</p>
 
                 <label class="sr-only" for="weight-${product.id}">Choose pack size</label>
@@ -237,7 +260,7 @@ function createProductCard(product) {
 
                 <div class="product-bottom">
                     <strong class="product-price">₹<span id="price-${product.id}">${selected.price}</span></strong>
-                    <button class="add-btn" onclick="addProduct('${product.id}')">Add to Cart</button>
+                    <button class="add-btn" type="button" aria-label="Add ${productName} to cart" onclick="addProduct('${product.id}')"><span aria-hidden="true">+</span> Add</button>
                 </div>
             </div>
         </article>
@@ -292,7 +315,17 @@ function renderCart() {
     const delivery = subtotal >= 500 || subtotal === 0 ? 0 : 30;
     const total = subtotal + delivery;
 
-    document.getElementById("cart-count").textContent = totalQty;
+    const countEl = document.getElementById("cart-count");
+    countEl.textContent = totalQty;
+    countEl.classList.remove("bump");
+    void countEl.offsetWidth;
+    if (totalQty > 0) countEl.classList.add("bump");
+
+    const progress = document.getElementById("delivery-progress");
+    if (progress) {
+        progress.style.width = Math.min(100, (subtotal / 500) * 100) + "%";
+    }
+
     document.getElementById("cart-subtotal").textContent = subtotal.toLocaleString("en-IN");
     document.getElementById("delivery-charge").textContent = delivery === 0 ? "FREE" : "₹30";
     document.getElementById("cart-total").textContent = total.toLocaleString("en-IN");
@@ -637,3 +670,86 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
+
+/* ================================
+   MOBILE NAV, HEADER & REVEAL
+================================ */
+
+function setupMobileNav() {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("main-nav");
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("open");
+        toggle.classList.toggle("open", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMobileNav);
+    });
+}
+
+function closeMobileNav() {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("main-nav");
+    if (!nav) return;
+    nav.classList.remove("open");
+    if (toggle) {
+        toggle.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+    }
+}
+
+function setupHeaderEffects() {
+    const header = document.getElementById("site-header");
+    if (!header) return;
+
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, {passive: true});
+
+    const links = [...document.querySelectorAll('nav a[href^="#"]')];
+    const sections = links
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+    if (!("IntersectionObserver" in window) || !sections.length) return;
+
+    const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(link => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+            });
+        });
+    }, {rootMargin: "-45% 0px -50% 0px"});
+
+    sections.forEach(section => navObserver.observe(section));
+}
+
+function setupReveal() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !("IntersectionObserver" in window)) return;
+
+    const targets = document.querySelectorAll(
+        ".section-heading, .why-grid article, .owner-note-inner, .review-form-card, .contact-card"
+    );
+    if (!targets.length) return;
+
+    targets.forEach(el => el.classList.add("reveal"));
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+            }
+        });
+    }, {threshold: 0.12});
+
+    targets.forEach(el => observer.observe(el));
+}

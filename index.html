@@ -4,28 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Baba Atta Chakki - fresh chakki atta, sattu and traditional flour products.">
+    <meta name="theme-color" content="#2b1a10">
     <title>Baba Atta Chakki | Fresh Atta Delivered</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-    <div class="logo">
-        <img src="Images/logo.png" alt="Baba Atta Chakki Logo" onerror="this.style.display='none'">
-        <div>
-            <h1>BABA ATTA CHAKKI</h1>
-            <small>Fresh • Pure • Traditional</small>
-        </div>
-    </div>
 
-    <nav>
+<div class="topbar">
+    <span>🌾 Fresh chakki atta ground daily</span>
+    <span class="dot">•</span>
+    <span>🚚 Free delivery on orders ₹500+</span>
+</div>
+
+<header class="site-header" id="site-header">
+    <a class="logo" href="#home" aria-label="Baba Atta Chakki home">
+        <img src="Images/logo.png" alt="Baba Atta Chakki Logo" onerror="this.style.display='none'">
+        <span class="logo-text">
+            <h1>Baba Atta Chakki</h1>
+            <small>Fresh • Pure • Traditional</small>
+        </span>
+    </a>
+
+    <nav id="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#products">Products</a>
+        <a href="#why">Why Us</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
     </nav>
 
-    <button class="cart-trigger" id="cart-trigger">
-        🛒 Cart <span id="cart-count">0</span>
+    <button class="cart-trigger" id="cart-trigger" aria-label="Open shopping cart">
+        <span aria-hidden="true">🛒</span> <span class="cart-label">Cart</span> <span id="cart-count" class="cart-count">0</span>
+    </button>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
     </button>
 </header>
 
@@ -33,16 +49,21 @@
 <section id="home" class="hero">
     <div class="hero-content">
         <span class="eyebrow">🌾 Chakki Fresh Every Day</span>
-        <h2>Freshly Grinded Atta Delivered to Your Doorstep</h2>
+        <h2>Freshly Ground Atta, <span class="highlight">Delivered to Your Doorstep</span></h2>
         <p>Premium grains, traditional milling and convenient home delivery from Baba Atta Chakki.</p>
         <div class="hero-actions">
-             <a href="#products" class="primary-btn">Explore Products</a>
-             <a href="#contact" class="secondary-btn">Contact Us</a>
+            <a href="#products" class="primary-btn">Explore Products <span aria-hidden="true">→</span></a>
+            <a href="#contact" class="secondary-btn">Contact Us</a>
         </div>
         <div class="hero-features">
             <span>🌾 100% Natural</span>
             <span>🚚 Fast Delivery</span>
             <span>⭐ Premium Quality</span>
+        </div>
+        <div class="hero-stats">
+            <div><strong>11+</strong><span>Flour varieties</span></div>
+            <div><strong>100%</strong><span>Natural grains</span></div>
+            <div><strong>₹500+</strong><span>Orders get free delivery</span></div>
         </div>
     </div>
 </section>
@@ -54,21 +75,23 @@
         <p>Search, filter and select the quantity you need.</p>
     </div>
 
-    <div class="shop-toolbar">
+    <div class="shop-controls">
         <div class="search-wrap">
-            <span>🔎</span>
-            <input id="product-search" type="search" placeholder="Search atta, sattu, besan..." autocomplete="off">
+            <span aria-hidden="true">🔎</span>
+            <input id="product-search" type="search" placeholder="Search atta, sattu, besan..." autocomplete="off" aria-label="Search products">
         </div>
-        <select id="category-filter" aria-label="Filter products by category">
-            <option value="all">All Categories</option>
-        </select>
-        <select id="sort-products" aria-label="Sort products">
-            <option value="default">Sort: Recommended</option>
-            <option value="low">Price: Low to High</option>
-            <option value="high">Price: High to Low</option>
-            <option value="name">Name: A-Z</option>
-        </select>
+        <div class="shop-row">
+            <div id="category-chips" class="category-chips" role="group" aria-label="Filter products by category"></div>
+            <select id="sort-products" class="sort-select" aria-label="Sort products">
+                <option value="default">Sort: Recommended</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A-Z</option>
+            </select>
+        </div>
     </div>
+
+    <p id="product-count" class="product-count" aria-live="polite"></p>
 
     <div id="product-container" class="product-container"></div>
     <div id="no-products" class="no-products" hidden>
@@ -78,48 +101,36 @@
     </div>
 </section>
 
-<section class="why-section">
+<section id="why" class="why-section">
     <div class="section-heading">
         <span class="eyebrow">Why Baba Atta Chakki?</span>
-        <h2>Simple, Fresh & Reliable</h2>
+        <h2>Simple, Fresh &amp; Reliable</h2>
+        <p>From grain to doorstep, we keep every step natural.</p>
     </div>
     <div class="why-grid">
         <article><span>🌾</span><h3>Quality Grains</h3><p>Carefully selected grains for everyday meals.</p></article>
         <article><span>⚙️</span><h3>Traditional Milling</h3><p>Chakki-style grinding for fresh flour.</p></article>
         <article><span>🚚</span><h3>Local Delivery</h3><p>Order online and send your details through WhatsApp.</p></article>
+        <article><span>🌱</span><h3>Grind Your Wheat</h3><p>Bring your own wheat and we grind it fresh at our chakki.</p></article>
     </div>
 </section>
+
 <!-- OWNER'S MESSAGE -->
-
 <section class="owner-note-teaser">
-
     <div class="owner-note-inner">
-
         <div class="owner-note-content">
-
-            <span class="owner-note-label">
-                🌾 हमारी सोच
-            </span>
-
-            <h2>
-                एक खास संदेश हमारे संचालक की ओर से
-            </h2>
-
+            <span class="owner-note-label">🌾 हमारी सोच</span>
+            <h2>एक खास संदेश हमारे संचालक की ओर से</h2>
             <p>
                 शुद्ध और पौष्टिक आटा हमारे लिए सिर्फ एक उत्पाद नहीं,
                 बल्कि आपके परिवार की सेहत और विश्वास से जुड़ी जिम्मेदारी है।
             </p>
-            <button class="owner-note-btn" onclick="openOwnerNote()">
-              पूरा संदेश पढ़ें <span>→</span>
-             </button>
+            <button class="owner-note-btn" type="button" onclick="openOwnerNote()">
+                पूरा संदेश पढ़ें <span aria-hidden="true">→</span>
+            </button>
         </div>
-
-        <div class="owner-note-icon">
-            🌾
-        </div>
-
+        <div class="owner-note-icon" aria-hidden="true">🌾</div>
     </div>
-
 </section>
 
 <section id="reviews" class="reviews-section">
@@ -132,7 +143,7 @@
     <div class="review-form-card">
         <h3>Share Your Experience</h3>
         <div class="review-form">
-            <input id="review-name" type="text" placeholder="Your Name" maxlength="40">
+            <input id="review-name" type="text" placeholder="Your Name" maxlength="40" aria-label="Your name">
             <select id="review-rating" aria-label="Rating">
                 <option value="5">★★★★★ — 5 Stars</option>
                 <option value="4">★★★★☆ — 4 Stars</option>
@@ -140,8 +151,8 @@
                 <option value="2">★★☆☆☆ — 2 Stars</option>
                 <option value="1">★☆☆☆☆ — 1 Star</option>
             </select>
-            <textarea id="review-text" placeholder="Write your review..." maxlength="250"></textarea>
-            <button id="submit-review" class="primary-btn">Submit Review</button>
+            <textarea id="review-text" placeholder="Write your review..." maxlength="250" aria-label="Your review"></textarea>
+            <button id="submit-review" class="primary-btn" type="button">Submit Review</button>
         </div>
     </div>
 </section>
@@ -150,18 +161,32 @@
     <div class="success-icon">✓</div>
     <h2>Order Ready 🎉</h2>
     <p id="order-success-text">Your order has been prepared successfully.</p>
-    <button id="continue-shopping" class="primary-btn">Continue Shopping</button>
+    <button id="continue-shopping" class="primary-btn" type="button">Continue Shopping</button>
 </section>
 
 <section id="contact" class="contact-section">
     <div class="section-heading">
         <span class="eyebrow">Get In Touch</span>
         <h2>Contact Baba Atta Chakki</h2>
+        <p>We are happy to help with orders and custom grinding.</p>
     </div>
     <div class="contact-card">
-        <p>📞 <strong>Phone:</strong> <a href="tel:9450326864">9450326864</a> / <a href="tel:9415626558">9415626558</a></p>
-        <p>📍 <strong>Address:</strong> Mahabir Nagar Colony, Sonatalab, Daniyalpur</p>
-        <a class="whatsapp-btn" href="https://wa.me/919415626558" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">📞</span>
+                <h3>Call Us</h3>
+                <p><a href="tel:9450326864">94503 26864</a><br><a href="tel:9415626558">94156 26558</a></p>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">📍</span>
+                <h3>Visit Us</h3>
+                <p>Mahabir Nagar Colony, Sonatalab, Daniyalpur</p>
+            </div>
+        </div>
+        <div class="contact-actions">
+            <a class="whatsapp-btn" href="https://wa.me/919415626558" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+            <a class="secondary-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Baba%20Atta%20Chakki%2C%20Mahabir%20Nagar%20Colony%2C%20Sonatalab%2C%20Daniyalpur" target="_blank" rel="noopener">🗺️ Get Directions</a>
+        </div>
     </div>
 </section>
 </main>
@@ -174,7 +199,7 @@
             <span class="eyebrow">Your Basket</span>
             <h2>🛒 Your Cart</h2>
         </div>
-        <button id="close-cart" class="icon-btn" aria-label="Close cart">✕</button>
+        <button id="close-cart" class="icon-btn" aria-label="Close cart" type="button">✕</button>
     </div>
 
     <div id="cart-items"></div>
@@ -185,6 +210,7 @@
     </div>
 
     <div class="cart-summary">
+        <div class="delivery-progress"><div class="delivery-progress-bar" id="delivery-progress"></div></div>
         <div><span>Subtotal</span><strong>₹<span id="cart-subtotal">0</span></strong></div>
         <div><span>Delivery</span><strong id="delivery-charge">₹30</strong></div>
         <div class="cart-grand-total"><span>Total</span><strong>₹<span id="cart-total">0</span></strong></div>
@@ -201,27 +227,25 @@
             <input id="customer-city" type="text" placeholder="City" autocomplete="address-level2">
             <input id="customer-pincode" type="tel" placeholder="Pincode" maxlength="6" inputmode="numeric" autocomplete="postal-code">
         </div>
-        <button id="save-address" class="save-address-btn">💾 Save Address</button>
+        <button id="save-address" class="save-address-btn" type="button">💾 Save Address</button>
         <p id="address-saved" class="address-saved"></p>
     </div>
 
-    <button id="place-order" class="place-order-btn">Place Order on WhatsApp</button>
-    <button id="clear-cart" class="clear-cart-btn">Clear Cart</button>
+    <button id="place-order" class="place-order-btn" type="button">Place Order on WhatsApp</button>
+    <button id="clear-cart" class="clear-cart-btn" type="button">Clear Cart</button>
 </aside>
 
 <div id="toast-container"></div>
 
+<a class="whatsapp-float" href="https://wa.me/919415626558" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">💬</a>
+
 <!-- OWNER'S NOTE POPUP START -->
-
 <div id="ownerNoteModal" class="owner-modal">
-
     <div class="owner-modal-box">
-
-        <button class="owner-close" onclick="closeOwnerNote()">×</button>
+        <button class="owner-close" onclick="closeOwnerNote()" aria-label="Close message">×</button>
 
         <div class="owner-note-title">
             <div class="owner-wheat">🌾</div>
-
             <div>
                 <h2>बाबा आटा चक्की</h2>
                 <p>एक संदेश हमारे आदरणीय उपभोक्ताओं के नाम</p>
@@ -231,19 +255,14 @@
         <div class="owner-divider"></div>
 
         <div class="owner-note-text">
-
             <p><strong>आदरणीय उपभोक्ता,</strong></p>
-
             <p>सादर नमन।</p>
-
             <p><strong>बंधुओ,</strong></p>
-
             <p>
                 आपके दैनिक उपयोग में आने वाली एक बहुत ही महत्वपूर्ण खाद्य वस्तु
                 के बारे में जानकारी साझा करना चाहता हूँ। उम्मीद है इसे पढ़ने और
                 समझने में आप अपना थोड़ा कीमती समय जरूर देंगे।
             </p>
-
             <p>
                 एक मुख्य खाद्य पदार्थ जो आप प्रतिदिन उपयोग करते हैं, वह है
                 <strong>गेहूँ का आटा</strong>, जिसमें निम्न तीन भागों का होना
@@ -251,13 +270,10 @@
             </p>
 
             <div class="owner-points">
-
                 <div class="owner-point">
                     <span>1</span>
-
                     <div>
                         <h3>एंडो स्पर्म यानी गेहूँ का गुदा</h3>
-
                         <p>
                             यह अनाज का सबसे बड़ा हिस्सा है जो मुख्य रूप से
                             कार्बोहाइड्रेट से बना होता है और हमें स्टार्च युक्त
@@ -266,40 +282,28 @@
                     </div>
                 </div>
 
-
                 <div class="owner-point">
                     <span>2</span>
-
                     <div>
                         <h3>रोगाणु (जर्म) यानी गेहूँ का भ्रूण</h3>
-
-                        <p>
-                            यह हमें स्वस्थ वसा और विटामिन प्रदान करता है।
-                        </p>
+                        <p>यह हमें स्वस्थ वसा और विटामिन प्रदान करता है।</p>
                     </div>
                 </div>
 
-
                 <div class="owner-point">
                     <span>3</span>
-
                     <div>
                         <h3>चोकर (ब्रेन) यानी गेहूँ की बाहरी परत</h3>
-
                         <p>
                             यह फाइबर से भरपूर है और पाचन क्रिया को दुरुस्त
                             रखने में सहायक होता है।
                         </p>
                     </div>
                 </div>
-
             </div>
 
-
             <div class="owner-section">
-
                 <h3>विशेष</h3>
-
                 <p>
                     सिर्फ एंडोस्पर्म यानी सिर्फ गेहूँ के गुदा से निर्मित
                     सफेद आटा बनाने की रिफाइनिंग प्रक्रिया में आटे से पोषक
@@ -307,78 +311,76 @@
                     आटा सुरक्षित रखने के लिए रसायनों द्वारा प्रिजर्वेटिव्स
                     का छिड़काव स्वास्थ्य के लिए हानिकारक हो सकता है।
                 </p>
-
             </div>
 
-
             <div class="owner-section">
-
                 <h3>निष्कर्ष</h3>
-
                 <p>
                     एंडो स्पर्म, रोगाणु (भ्रूण), तथा चोकरयुक्त साबुत गेहूँ का
                     आटा, यानी सम्पूर्ण गेहूँ का आटा ही अच्छे स्वास्थ्य के लिए
                     बेहतर होता है।
                 </p>
-
             </div>
-
 
             <p>
                 हमारे यहाँ आधुनिक मशीन के द्वारा पीसा गया तीनों घटकों से युक्त
                 लोकल बाजार का गेहूँ तथा मध्य प्रदेश के शरबती गेहूँ का आटा
                 उचित कीमतों पर उपलब्ध है।
             </p>
-
-
             <p>
                 साथ ही हमारे यहाँ ग्राहकों से आया गेहूँ भी इसी आधुनिक मशीन
                 से पीसा जाता है और उस आटे में भी उपरोक्त तीनों गुण मौजूद रहते हैं।
             </p>
-
-
             <p>
                 मुझे उम्मीद है कि आप एक बार हमारे यहाँ आकर इस आटा चक्की के
                 द्वारा पिसाई की पूर्ण जानकारी प्राप्त हेतु मुझे एक मौका
                 अवश्य देंगे।
             </p>
-
-
-            <p class="owner-thanks">
-                कष्ट के लिए धन्यवाद!
-            </p>
-
+            <p class="owner-thanks">कष्ट के लिए धन्यवाद!</p>
 
             <div class="owner-signature">
-
                 <p>भवदीय</p>
-
                 <strong>रामफेर प्रजापति</strong>
-
             </div>
-
         </div>
-
 
         <div class="owner-note-footer">
-
             <span>🌾</span>
-
             <p>शुद्धता • ताजगी • विश्वास</p>
-
             <span>🌾</span>
-
         </div>
-
     </div>
-
 </div>
-
 <!-- OWNER'S NOTE POPUP END -->
 
-
 <footer>
-    <p>© <span id="year"></span> Baba Atta Chakki. All Rights Reserved.</p>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="Images/logo.png" alt="" aria-hidden="true">
+            <div>
+                <h3>Baba Atta Chakki</h3>
+                <p>Fresh chakki atta, sattu and traditional flours. Ground daily with care.</p>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#why">Why Us</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Get In Touch</h4>
+            <a href="tel:9450326864">📞 94503 26864</a>
+            <a href="tel:9415626558">📞 94156 26558</a>
+            <a href="https://wa.me/919415626558" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <p>📍 Mahabir Nagar Colony, Sonatalab, Daniyalpur</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© <span id="year"></span> Baba Atta Chakki. All Rights Reserved.</p>
+    </div>
 </footer>
 
 <script src="script.js"></script>
