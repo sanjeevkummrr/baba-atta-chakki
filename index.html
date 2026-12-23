@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Baba Atta Chakki - fresh chakki atta, sattu and traditional flour products.">
+    <meta name="description" content="Baba Atta Chakki - fresh chakki atta, sattu and traditional flour products. Order online, pay by UPI or cash on delivery.">
     <meta name="theme-color" content="#2b1a10">
     <title>Baba Atta Chakki | Fresh Atta Delivered</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
 </head>
 <body>
 
 <div class="topbar">
-    <span>🌾 Fresh chakki atta ground daily</span>
-    <span class="dot">•</span>
-    <span>🚚 Free delivery on orders ₹500+</span>
+    <span id="open-status" class="status-pill">Open now</span>
+    <span id="announcement">🌾 Fresh chakki atta ground daily • 🚚 Free delivery on orders ₹500+</span>
 </div>
 
 <header class="site-header" id="site-header">
@@ -29,15 +30,21 @@
     </a>
 
     <nav id="main-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#products">Products</a>
-        <a href="#why">Why Us</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#products" data-i18n="navProducts">Products</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#why" data-i18n="navWhy">Why Us</a>
+        <a href="#reviews" data-i18n="navReviews">Reviews</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <button type="button" class="nav-lang js-lang-toggle" id="nav-lang-toggle">हिंदी</button>
     </nav>
 
+    <button class="lang-btn js-lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">हिंदी</button>
+    <button class="account-btn" id="account-btn" type="button" aria-label="Open my account">
+        <span aria-hidden="true">👤</span><span class="account-label" data-i18n="accBtn">Account</span>
+    </button>
     <button class="cart-trigger" id="cart-trigger" aria-label="Open shopping cart">
-        <span aria-hidden="true">🛒</span> <span class="cart-label">Cart</span> <span id="cart-count" class="cart-count">0</span>
+        <span aria-hidden="true">🛒</span> <span class="cart-label" data-i18n="cartLabel">Cart</span> <span id="cart-count" class="cart-count">0</span>
     </button>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
@@ -48,45 +55,45 @@
 <main>
 <section id="home" class="hero">
     <div class="hero-content">
-        <span class="eyebrow">🌾 Chakki Fresh Every Day</span>
-        <h2>Freshly Ground Atta, <span class="highlight">Delivered to Your Doorstep</span></h2>
-        <p>Premium grains, traditional milling and convenient home delivery from Baba Atta Chakki.</p>
+        <span class="eyebrow" data-i18n="heroEyebrow">🌾 Chakki Fresh Every Day</span>
+        <h2><span data-i18n="heroTitle1">Freshly Ground Atta,</span> <span class="highlight" data-i18n="heroTitle2">Delivered to Your Doorstep</span></h2>
+        <p data-i18n="heroText">Premium grains, traditional milling and convenient home delivery from Baba Atta Chakki.</p>
         <div class="hero-actions">
-            <a href="#products" class="primary-btn">Explore Products <span aria-hidden="true">→</span></a>
-            <a href="#contact" class="secondary-btn">Contact Us</a>
+            <a href="#products" class="primary-btn"><span data-i18n="heroExplore">Explore Products</span> <span aria-hidden="true">→</span></a>
+            <a href="#services" class="secondary-btn" data-i18n="heroServices">Book Grinding</a>
         </div>
         <div class="hero-features">
-            <span>🌾 100% Natural</span>
-            <span>🚚 Fast Delivery</span>
-            <span>⭐ Premium Quality</span>
+            <span data-i18n="heroF1">🌾 100% Natural</span>
+            <span data-i18n="heroF2">🚚 Fast Delivery</span>
+            <span data-i18n="heroF3">⭐ Premium Quality</span>
         </div>
         <div class="hero-stats">
-            <div><strong>11+</strong><span>Flour varieties</span></div>
-            <div><strong>100%</strong><span>Natural grains</span></div>
-            <div><strong>₹500+</strong><span>Orders get free delivery</span></div>
+            <div><strong>11+</strong><span data-i18n="stat1">Flour varieties</span></div>
+            <div><strong>100%</strong><span data-i18n="stat2">Natural grains</span></div>
+            <div><strong>₹500+</strong><span data-i18n="stat3">Orders get free delivery</span></div>
         </div>
     </div>
 </section>
 
 <section id="products" class="products-section">
     <div class="section-heading">
-        <span class="eyebrow">Our Collection</span>
-        <h2>Choose Your Product</h2>
-        <p>Search, filter and select the quantity you need.</p>
+        <span class="eyebrow" data-i18n="prodEyebrow">Our Collection</span>
+        <h2 data-i18n="prodTitle">Choose Your Product</h2>
+        <p data-i18n="prodText">Search, filter and select the quantity you need.</p>
     </div>
 
     <div class="shop-controls">
         <div class="search-wrap">
             <span aria-hidden="true">🔎</span>
-            <input id="product-search" type="search" placeholder="Search atta, sattu, besan..." autocomplete="off" aria-label="Search products">
+            <input id="product-search" type="search" placeholder="Search atta, sattu, besan..." data-i18n-ph="searchPh" autocomplete="off" aria-label="Search products">
         </div>
         <div class="shop-row">
             <div id="category-chips" class="category-chips" role="group" aria-label="Filter products by category"></div>
             <select id="sort-products" class="sort-select" aria-label="Sort products">
-                <option value="default">Sort: Recommended</option>
-                <option value="low">Price: Low to High</option>
-                <option value="high">Price: High to Low</option>
-                <option value="name">Name: A-Z</option>
+                <option value="default" data-i18n="sortDefault">Sort: Recommended</option>
+                <option value="low" data-i18n="sortLow">Price: Low to High</option>
+                <option value="high" data-i18n="sortHigh">Price: High to Low</option>
+                <option value="name" data-i18n="sortName">Name: A-Z</option>
             </select>
         </div>
     </div>
@@ -96,22 +103,126 @@
     <div id="product-container" class="product-container"></div>
     <div id="no-products" class="no-products" hidden>
         <div>🌾</div>
-        <h3>No product found</h3>
-        <p>Try another search or category.</p>
+        <h3 data-i18n="noProducts">No product found</h3>
+        <p data-i18n="noProductsText">Try another search or category.</p>
+    </div>
+</section>
+
+<!-- SERVICES: GRINDING + BULK -->
+<section id="services" class="services-section">
+    <div class="section-heading">
+        <span class="eyebrow" data-i18n="srvEyebrow">Book a Service</span>
+        <h2 data-i18n="srvTitle">Grinding &amp; Bulk Orders</h2>
+        <p data-i18n="srvText">Book a time or send your bulk requirement. We reply on WhatsApp.</p>
+    </div>
+
+    <div class="services-grid">
+        <article class="service-card">
+            <span class="service-icon" aria-hidden="true">⚙️</span>
+            <h3 data-i18n="grindTitle">Grind Your Wheat</h3>
+            <p data-i18n="grindText">Bring your wheat. We grind it fresh at our chakki.</p>
+            <form id="grind-form" class="service-form" novalidate>
+                <label class="sr-only" for="grind-name">Your Name</label>
+                <input id="grind-name" type="text" placeholder="Your Name" data-i18n-ph="formName" autocomplete="name">
+                <label class="sr-only" for="grind-phone">Mobile Number</label>
+                <input id="grind-phone" type="tel" placeholder="Mobile Number" data-i18n-ph="formPhone" maxlength="10" inputmode="numeric" autocomplete="tel">
+                <div class="service-row">
+                    <div>
+                        <label class="sr-only" for="grind-kg">Wheat in KG</label>
+                        <input id="grind-kg" type="number" min="1" max="500" placeholder="Wheat in KG" data-i18n-ph="formWheatKg">
+                    </div>
+                    <div>
+                        <label class="sr-only" for="grind-date">Date</label>
+                        <input id="grind-date" type="date">
+                    </div>
+                </div>
+                <label class="sr-only" for="grind-slot">Time Slot</label>
+                <select id="grind-slot">
+                    <option value="Morning (8 AM - 12 PM)" data-i18n="slotMorning">Morning (8 AM – 12 PM)</option>
+                    <option value="Afternoon (12 PM - 4 PM)" data-i18n="slotAfternoon">Afternoon (12 PM – 4 PM)</option>
+                    <option value="Evening (4 PM - 8 PM)" data-i18n="slotEvening">Evening (4 PM – 8 PM)</option>
+                </select>
+                <label class="sr-only" for="grind-notes">Notes</label>
+                <input id="grind-notes" type="text" placeholder="Notes (optional)" data-i18n-ph="formNotes">
+                <button type="submit" class="primary-btn" data-i18n="grindBtn">Book on WhatsApp</button>
+                <p id="grind-msg" class="form-msg" role="status"></p>
+            </form>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon" aria-hidden="true">📦</span>
+            <h3 data-i18n="bulkTitle">Bulk &amp; Function Orders</h3>
+            <p data-i18n="bulkText">For shops, hotels, tiffin centers, weddings and functions.</p>
+            <form id="bulk-form" class="service-form" novalidate>
+                <label class="sr-only" for="bulk-name">Your Name</label>
+                <input id="bulk-name" type="text" placeholder="Your Name" data-i18n-ph="formName" autocomplete="name">
+                <label class="sr-only" for="bulk-phone">Mobile Number</label>
+                <input id="bulk-phone" type="tel" placeholder="Mobile Number" data-i18n-ph="formPhone" maxlength="10" inputmode="numeric" autocomplete="tel">
+                <label class="sr-only" for="bulk-need">Requirement</label>
+                <input id="bulk-need" type="text" placeholder="e.g. 50 kg wheat atta" data-i18n-ph="formBulkPh">
+                <div class="service-row">
+                    <div>
+                        <label class="sr-only" for="bulk-date">Date</label>
+                        <input id="bulk-date" type="date">
+                    </div>
+                    <div>
+                        <label class="sr-only" for="bulk-slot">Time Slot</label>
+                        <select id="bulk-slot">
+                            <option value="Morning (8 AM - 12 PM)" data-i18n="slotMorning">Morning (8 AM – 12 PM)</option>
+                            <option value="Afternoon (12 PM - 4 PM)" data-i18n="slotAfternoon">Afternoon (12 PM – 4 PM)</option>
+                            <option value="Evening (4 PM - 8 PM)" data-i18n="slotEvening">Evening (4 PM – 8 PM)</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="sr-only" for="bulk-notes">Notes</label>
+                <input id="bulk-notes" type="text" placeholder="Notes (optional)" data-i18n-ph="formNotes">
+                <button type="submit" class="primary-btn" data-i18n="bulkBtn">Send Enquiry on WhatsApp</button>
+                <p id="bulk-msg" class="form-msg" role="status"></p>
+            </form>
+        </article>
+    </div>
+</section>
+
+<!-- DELIVERY AREA (10 KM) -->
+<section id="delivery" class="delivery-section">
+    <div class="section-heading">
+        <span class="eyebrow" data-i18n="delEyebrow">Delivery Zone</span>
+        <h2 id="delivery-title">We Deliver Within 10 km</h2>
+        <p id="delivery-text">Our shop is in Varanasi. We deliver up to 10 km around our shop. Check your location below.</p>
+    </div>
+    <div class="delivery-layout">
+        <div class="delivery-map-card">
+            <div id="delivery-map" class="delivery-map" role="region" aria-label="Map of our delivery area"></div>
+            <div id="delivery-map-fallback" class="delivery-map-fallback" hidden>
+                <p>🗺️ The map could not load.</p>
+                <a class="secondary-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.3472651,83.0186074" target="_blank" rel="noopener" data-i18n="delDirections">🗺️ Open in Google Maps</a>
+            </div>
+        </div>
+        <div class="delivery-check-card">
+            <h3 data-i18n="delCheckTitle">Do we deliver to your location?</h3>
+            <p class="delivery-note" data-i18n="delCheckText">Tap the button and allow location access. We will show how far you are from our shop.</p>
+            <button type="button" id="check-delivery-btn" class="primary-btn" data-i18n="delCheckBtn">📍 Check My Location</button>
+            <p id="delivery-check-msg" class="pincode-check" role="status"></p>
+            <div class="delivery-legend">
+                <div><span class="del-dot shop" aria-hidden="true">🌾</span> <span data-i18n="delShop">Baba Atta Chakki</span></div>
+                <div><span class="del-dot zone" aria-hidden="true"></span> <span id="delivery-legend-zone">Delivery area (10 km)</span></div>
+            </div>
+            <a class="secondary-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.3472651,83.0186074" target="_blank" rel="noopener" data-i18n="delDirections">🗺️ Open in Google Maps</a>
+        </div>
     </div>
 </section>
 
 <section id="why" class="why-section">
     <div class="section-heading">
-        <span class="eyebrow">Why Baba Atta Chakki?</span>
-        <h2>Simple, Fresh &amp; Reliable</h2>
-        <p>From grain to doorstep, we keep every step natural.</p>
+        <span class="eyebrow" data-i18n="whyEyebrow">Why Baba Atta Chakki?</span>
+        <h2 data-i18n="whyTitle">Simple, Fresh &amp; Reliable</h2>
+        <p data-i18n="whyText">From grain to doorstep, we keep every step natural.</p>
     </div>
     <div class="why-grid">
-        <article><span>🌾</span><h3>Quality Grains</h3><p>Carefully selected grains for everyday meals.</p></article>
-        <article><span>⚙️</span><h3>Traditional Milling</h3><p>Chakki-style grinding for fresh flour.</p></article>
-        <article><span>🚚</span><h3>Local Delivery</h3><p>Order online and send your details through WhatsApp.</p></article>
-        <article><span>🌱</span><h3>Grind Your Wheat</h3><p>Bring your own wheat and we grind it fresh at our chakki.</p></article>
+        <article><span>🌾</span><h3 data-i18n="why1Title">Quality Grains</h3><p data-i18n="why1Text">Carefully selected grains for everyday meals.</p></article>
+        <article><span>⚙️</span><h3 data-i18n="why2Title">Traditional Milling</h3><p data-i18n="why2Text">Chakki-style grinding for fresh flour.</p></article>
+        <article><span>🚚</span><h3 data-i18n="why3Title">Local Delivery</h3><p data-i18n="why3Text">Order online and send your details through WhatsApp.</p></article>
+        <article><span>🌱</span><h3 data-i18n="why4Title">Grind Your Wheat</h3><p data-i18n="why4Text">Bring your own wheat and we grind it fresh at our chakki.</p></article>
     </div>
 </section>
 
@@ -133,17 +244,27 @@
     </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+    <div class="section-heading">
+        <span class="eyebrow" data-i18n="faqEyebrow">Common Questions</span>
+        <h2 data-i18n="faqTitle">FAQ</h2>
+        <p data-i18n="faqText">Quick answers to common questions.</p>
+    </div>
+    <div id="faq-list" class="faq-list"></div>
+</section>
+
 <section id="reviews" class="reviews-section">
     <div class="section-heading">
-        <span class="eyebrow">Customer Love</span>
-        <h2>Customer Reviews ⭐</h2>
-        <p>See what our customers say about Baba Atta Chakki.</p>
+        <span class="eyebrow" data-i18n="revEyebrow">Customer Love</span>
+        <h2 data-i18n="revTitle">Customer Reviews ⭐</h2>
+        <p data-i18n="revText">See what our customers say about Baba Atta Chakki.</p>
     </div>
     <div id="reviews-list" class="reviews-list"></div>
     <div class="review-form-card">
-        <h3>Share Your Experience</h3>
+        <h3 data-i18n="revFormTitle">Share Your Experience</h3>
         <div class="review-form">
-            <input id="review-name" type="text" placeholder="Your Name" maxlength="40" aria-label="Your name">
+            <input id="review-name" type="text" placeholder="Your Name" data-i18n-ph="revNamePh" maxlength="40" aria-label="Your name">
             <select id="review-rating" aria-label="Rating">
                 <option value="5">★★★★★ — 5 Stars</option>
                 <option value="4">★★★★☆ — 4 Stars</option>
@@ -151,41 +272,72 @@
                 <option value="2">★★☆☆☆ — 2 Stars</option>
                 <option value="1">★☆☆☆☆ — 1 Star</option>
             </select>
-            <textarea id="review-text" placeholder="Write your review..." maxlength="250" aria-label="Your review"></textarea>
-            <button id="submit-review" class="primary-btn" type="button">Submit Review</button>
+            <textarea id="review-text" placeholder="Write your review..." data-i18n-ph="revTextPh" maxlength="250" aria-label="Your review"></textarea>
+            <button id="submit-review" class="primary-btn" type="button" data-i18n="revSubmit">Submit Review</button>
         </div>
+    </div>
+</section>
+
+<!-- TRACK ORDER -->
+<section id="track" class="track-section" hidden>
+    <div class="section-heading">
+        <span class="eyebrow" data-i18n="trackEyebrow">Order Status</span>
+        <h2 data-i18n="trackTitle">Track Your Order</h2>
+        <p data-i18n="trackText">Enter your Order ID or the mobile number used while ordering.</p>
+    </div>
+    <div class="track-box">
+        <form id="track-form" class="track-form" novalidate>
+            <label class="sr-only" for="track-input" data-i18n="trackBtn">Track Order</label>
+            <input id="track-input" type="text" placeholder="Order ID or mobile number" data-i18n-ph="trackPh" autocomplete="off">
+            <button type="submit" class="primary-btn" id="track-btn" data-i18n="trackBtn">Track Order</button>
+        </form>
+        <p id="track-msg" class="track-msg" role="status"></p>
+        <div id="track-results" class="track-results"></div>
+        <p class="track-note" data-i18n="trackNote">Status is updated by Baba Atta Chakki. For help, WhatsApp us.</p>
     </div>
 </section>
 
 <section id="order-success" class="order-success" hidden>
     <div class="success-icon">✓</div>
-    <h2>Order Ready 🎉</h2>
+    <h2 data-i18n="orderReady">Order Ready 🎉</h2>
     <p id="order-success-text">Your order has been prepared successfully.</p>
-    <button id="continue-shopping" class="primary-btn" type="button">Continue Shopping</button>
+    <div class="success-actions">
+        <button id="continue-shopping" class="primary-btn" type="button" data-i18n="continueShopping">Continue Shopping</button>
+        <button id="track-success-btn" class="secondary-btn" type="button" data-i18n="trackBtn" hidden>Track Order</button>
+        <button id="view-orders-btn" class="secondary-btn" type="button" data-i18n="successOrders">Track My Order</button>
+    </div>
 </section>
 
 <section id="contact" class="contact-section">
     <div class="section-heading">
-        <span class="eyebrow">Get In Touch</span>
-        <h2>Contact Baba Atta Chakki</h2>
-        <p>We are happy to help with orders and custom grinding.</p>
+        <span class="eyebrow" data-i18n="contactEyebrow">Get In Touch</span>
+        <h2 data-i18n="contactTitle">Contact Baba Atta Chakki</h2>
+        <p data-i18n="contactText">We are happy to help with orders and custom grinding.</p>
     </div>
     <div class="contact-card">
         <div class="contact-grid">
             <div class="contact-item">
                 <span class="contact-icon" aria-hidden="true">📞</span>
-                <h3>Call Us</h3>
+                <h3 data-i18n="callTitle">Call Us</h3>
                 <p><a href="tel:9450326864">94503 26864</a><br><a href="tel:9415626558">94156 26558</a></p>
             </div>
             <div class="contact-item">
                 <span class="contact-icon" aria-hidden="true">📍</span>
-                <h3>Visit Us</h3>
-                <p>Mahabir Nagar Colony, Sonatalab, Daniyalpur</p>
+                <h3 data-i18n="visitTitle">Visit Us</h3>
+                <p>Mahabir Nagar Colony, Sonatalab, Daniyalpur, Varanasi – 221007</p>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">🕒</span>
+                <h3 data-i18n="hoursTitle">Shop Hours</h3>
+                <p><span id="shop-hours-text">8:00 AM – 8:00 PM</span><br><span id="open-status-contact" class="status-pill small">Open now</span></p>
+                <p class="area-line"><strong data-i18n="deliveryTitle">Delivery Area:</strong> <span id="delivery-areas-text"></span> <a href="#delivery" class="area-map-link" data-i18n="viewMap">See delivery map →</a></p>
             </div>
         </div>
         <div class="contact-actions">
-            <a class="whatsapp-btn" href="https://wa.me/919415626558" target="_blank" rel="noopener">💬 WhatsApp Us</a>
-            <a class="secondary-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Baba%20Atta%20Chakki%2C%20Mahabir%20Nagar%20Colony%2C%20Sonatalab%2C%20Daniyalpur" target="_blank" rel="noopener">🗺️ Get Directions</a>
+            <a class="whatsapp-btn js-wa-link" href="https://wa.me/919415626558" target="_blank" rel="noopener" data-i18n="whatsappBtn">💬 WhatsApp Us</a>
+            <a class="secondary-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.3472651,83.0186074" target="_blank" rel="noopener" data-i18n="directionsBtn">🗺️ Get Directions</a>
+            <button class="secondary-btn" id="share-btn" type="button" data-i18n="shareBtn">📤 Share Shop</button>
+            <button class="secondary-btn" id="price-list-btn" type="button" data-i18n="priceListBtn">📄 Price List</button>
         </div>
     </div>
 </section>
@@ -196,8 +348,8 @@
 <aside id="cart-section" class="cart-drawer" aria-label="Shopping cart">
     <div class="cart-header">
         <div>
-            <span class="eyebrow">Your Basket</span>
-            <h2>🛒 Your Cart</h2>
+            <span class="eyebrow" data-i18n="cartEyebrow">Your Basket</span>
+            <h2 data-i18n="cartTitle">🛒 Your Cart</h2>
         </div>
         <button id="close-cart" class="icon-btn" aria-label="Close cart" type="button">✕</button>
     </div>
@@ -205,39 +357,110 @@
     <div id="cart-items"></div>
     <div id="cart-empty" class="cart-empty">
         <div>🛒</div>
-        <h3>Your cart is empty</h3>
-        <p>Add your favourite products to continue.</p>
+        <h3 data-i18n="cartEmpty">Your cart is empty</h3>
+        <p data-i18n="cartEmptyText">Add your favourite products to continue.</p>
     </div>
+    <button id="reorder-btn" class="reorder-btn" type="button" hidden data-i18n="reorder">🔁 Reorder last order</button>
 
     <div class="cart-summary">
         <div class="delivery-progress"><div class="delivery-progress-bar" id="delivery-progress"></div></div>
-        <div><span>Subtotal</span><strong>₹<span id="cart-subtotal">0</span></strong></div>
-        <div><span>Delivery</span><strong id="delivery-charge">₹30</strong></div>
-        <div class="cart-grand-total"><span>Total</span><strong>₹<span id="cart-total">0</span></strong></div>
+        <div><span data-i18n="subtotal">Subtotal</span><strong>₹<span id="cart-subtotal">0</span></strong></div>
+        <div id="discount-row" hidden><span data-i18n="couponDiscount">Coupon discount</span><strong class="minus">−₹<span id="cart-discount">0</span></strong></div>
+        <div id="points-row" hidden><span data-i18n="pointsUsed">Points used</span><strong class="minus">−₹<span id="cart-points">0</span></strong></div>
+        <div><span data-i18n="deliveryLabel">Delivery</span><strong id="delivery-charge">₹30</strong></div>
+        <div class="cart-grand-total"><span data-i18n="total">Total</span><strong>₹<span id="cart-total">0</span></strong></div>
         <small id="delivery-note">₹500 or above → Free Delivery</small>
     </div>
 
-    <div class="address-section">
-        <h3>📍 Delivery Address</h3>
-        <input id="customer-name" type="text" placeholder="Full Name" autocomplete="name">
-        <input id="customer-phone" type="tel" placeholder="Mobile Number" maxlength="10" inputmode="numeric" autocomplete="tel">
-        <input id="customer-house" type="text" placeholder="House / Flat / Shop No." autocomplete="street-address">
-        <input id="customer-area" type="text" placeholder="Area / Locality">
-        <div class="address-row">
-            <input id="customer-city" type="text" placeholder="City" autocomplete="address-level2">
-            <input id="customer-pincode" type="tel" placeholder="Pincode" maxlength="6" inputmode="numeric" autocomplete="postal-code">
+    <div class="cart-box coupon-box">
+        <h3 data-i18n="couponTitle">🎟️ Coupon Code</h3>
+        <div class="coupon-row">
+            <input id="coupon-input" type="text" placeholder="Enter code" data-i18n-ph="couponPh" autocomplete="off" aria-label="Coupon code">
+            <button id="apply-coupon" type="button" data-i18n="apply">Apply</button>
         </div>
-        <button id="save-address" class="save-address-btn" type="button">💾 Save Address</button>
+        <p id="coupon-msg" class="coupon-msg" role="status"></p>
+        <div id="offers-list" class="offers-list"></div>
+    </div>
+
+    <div class="address-section">
+        <h3 data-i18n="addressTitle">📍 Delivery Address</h3>
+        <input id="customer-name" type="text" placeholder="Full Name" data-i18n-ph="namePh" autocomplete="name">
+        <input id="customer-phone" type="tel" placeholder="Mobile Number" data-i18n-ph="phonePh" maxlength="10" inputmode="numeric" autocomplete="tel">
+        <input id="customer-house" type="text" placeholder="House / Flat / Shop No." data-i18n-ph="housePh" autocomplete="street-address">
+        <input id="customer-area" type="text" placeholder="Area / Locality" data-i18n-ph="areaPh">
+        <div class="address-row">
+            <input id="customer-city" type="text" placeholder="City" data-i18n-ph="cityPh" autocomplete="address-level2">
+            <input id="customer-pincode" type="tel" placeholder="Pincode" data-i18n-ph="pincodePh" maxlength="6" inputmode="numeric" autocomplete="postal-code">
+        </div>
+        <p id="pincode-check" class="pincode-check" role="status"></p>
+        <button id="check-location-btn" class="check-location-btn" type="button" data-i18n="checkLocation">📍 Check delivery to my location</button>
+        <p id="cart-delivery-msg" class="pincode-check" role="status"></p>
+        <button id="save-address" class="save-address-btn" type="button" data-i18n="saveAddress">💾 Save Address</button>
         <p id="address-saved" class="address-saved"></p>
     </div>
 
-    <button id="place-order" class="place-order-btn" type="button">Place Order on WhatsApp</button>
-    <button id="clear-cart" class="clear-cart-btn" type="button">Clear Cart</button>
+    <div class="cart-box">
+        <h3 data-i18n="slotTitle">🕒 Delivery Time</h3>
+        <select id="delivery-slot" class="slot-select" aria-label="Delivery time"></select>
+    </div>
+
+    <div class="cart-box">
+        <h3 data-i18n="pointsTitle">⭐ Loyalty Points</h3>
+        <p id="points-info" class="box-text"></p>
+        <label id="use-points-label" class="use-points">
+            <input type="checkbox" id="use-points">
+            <span id="use-points-text"></span>
+        </label>
+    </div>
+
+    <div class="cart-box payment-box">
+        <h3 data-i18n="paymentTitle">💳 Payment Method</h3>
+        <label class="pay-option">
+            <input type="radio" name="payment" value="cod" checked>
+            <span><strong data-i18n="payCod">Cash / Pay on Delivery</strong><small data-i18n="payCodNote">Pay when your order arrives.</small></span>
+        </label>
+        <label class="pay-option" id="online-option">
+            <input type="radio" name="payment" value="online">
+            <span><strong data-i18n="payOnline">Pay Online (UPI / Card)</strong><small data-i18n="payOnlineNote">Pay now. Confirm order after payment.</small></span>
+        </label>
+        <p id="online-note" class="online-note" hidden></p>
+
+        <div id="online-panel" class="online-panel" hidden>
+            <div id="upi-section">
+                <p class="pay-amount-line"><span data-i18n="payAmount">Amount to pay:</span> <strong>₹<span id="pay-amount">0</span></strong></p>
+                <div id="upi-apps" class="upi-apps"></div>
+                <div class="upi-qr-wrap">
+                    <img id="upi-qr" alt="UPI payment QR code" width="190" height="190">
+                    <small data-i18n="scanQr">Scan with any UPI app</small>
+                </div>
+                <p class="upi-id-line"><span data-i18n="upiIdLabel">UPI ID:</span> <strong id="upi-id-text"></strong>
+                    <button id="copy-upi" type="button" class="link-btn" data-i18n="copyUpi">Copy UPI ID</button>
+                </p>
+            </div>
+            <button id="pay-razorpay" type="button" class="pay-card-btn" hidden data-i18n="payCard">Pay by Card / Netbanking</button>
+            <label class="ref-label" for="payment-ref" data-i18n="payRefLabel">After payment, enter UPI reference / UTR number</label>
+            <input id="payment-ref" type="text" placeholder="e.g. 123456789012" data-i18n-ph="payRefPh" autocomplete="off">
+            <p id="pay-status" class="pay-status" role="status"></p>
+        </div>
+    </div>
+
+    <button id="place-order" class="place-order-btn" type="button" data-i18n="placeOrder">Place Order on WhatsApp</button>
+    <button id="clear-cart" class="clear-cart-btn" type="button" data-i18n="clearCart">Clear Cart</button>
 </aside>
+
+<!-- ACCOUNT MODAL -->
+<div id="account-modal" class="account-modal">
+    <div class="account-box" role="dialog" aria-modal="true" aria-labelledby="account-title">
+        <button class="account-close" id="close-account" aria-label="Close account" type="button">✕</button>
+        <span class="eyebrow" data-i18n="accEyebrow">My Account</span>
+        <h2 id="account-title" data-i18n="accTitle">Orders, Points &amp; Referral</h2>
+        <div id="account-body" class="account-body"></div>
+    </div>
+</div>
 
 <div id="toast-container"></div>
 
-<a class="whatsapp-float" href="https://wa.me/919415626558" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">💬</a>
+<a class="whatsapp-float js-wa-link" href="https://wa.me/919415626558" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">💬</a>
 
 <!-- OWNER'S NOTE POPUP START -->
 <div id="ownerNoteModal" class="owner-modal">
@@ -359,23 +582,27 @@
             <img src="Images/logo.png" alt="" aria-hidden="true">
             <div>
                 <h3>Baba Atta Chakki</h3>
-                <p>Fresh chakki atta, sattu and traditional flours. Ground daily with care.</p>
+                <p data-i18n="footerAbout">Fresh chakki atta, sattu and traditional flours. Ground daily with care.</p>
             </div>
         </div>
         <div class="footer-col">
-            <h4>Quick Links</h4>
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#why">Why Us</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#contact">Contact</a>
+            <h4 data-i18n="quickLinks">Quick Links</h4>
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#products" data-i18n="navProducts">Products</a>
+            <a href="#services" data-i18n="navServices">Services</a>
+            <a href="#delivery" data-i18n="deliveryLink">Delivery Area</a>
+            <a href="#faq" data-i18n="faqTitle">FAQ</a>
+            <a href="#track" class="js-track-link" data-i18n="navTrack" hidden>Track Order</a>
+            <a href="#reviews" data-i18n="navReviews">Reviews</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
         </div>
         <div class="footer-col">
-            <h4>Get In Touch</h4>
+            <h4 data-i18n="getInTouch">Get In Touch</h4>
             <a href="tel:9450326864">📞 94503 26864</a>
             <a href="tel:9415626558">📞 94156 26558</a>
-            <a href="https://wa.me/919415626558" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a class="js-wa-link" href="https://wa.me/919415626558" target="_blank" rel="noopener">💬 WhatsApp</a>
             <p>📍 Mahabir Nagar Colony, Sonatalab, Daniyalpur</p>
+            <a href="admin.html" class="admin-link" data-i18n="adminLink">Owner Login</a>
         </div>
     </div>
     <div class="footer-bottom">
@@ -383,6 +610,9 @@
     </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="shop-data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
