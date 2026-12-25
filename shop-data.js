@@ -4,7 +4,7 @@
  */
 window.BABA_DATA = {
   "settings": {
-    "whatsapp": "919415626558",
+    "whatsapp": "919169203351",
     "upiId": "snkumar3122000-2@oksbi",
     "upiName": "Sanjeev Kumar",
     "razorpayKeyId": "",
@@ -22,7 +22,7 @@ window.BABA_DATA = {
       6
     ],
     "announcement": "",
-    "deliveryAreas": "Mahabir Nagar Colony, Sonatalab, Daniyalpur and nearby areas",
+    "deliveryAreas": "Mahabir Nagar Colony, Sonatalab, Daniyalpur Varanasi",
     "shopLat": 25.3472651,
     "shopLng": 83.0186074,
     "deliveryRadiusKm": 10,
@@ -33,8 +33,8 @@ window.BABA_DATA = {
     "referralCode": "REFER20",
     "adminPinHash": "d31c44f4138c16613b350dd62598c87abbc31268b112398ca626bc554a2281cd",
     "adminPinSalt": "baba-atta-chakki-v1",
-    "orderSheetUrl": "",
-    "sheetLink": ""
+    "orderSheetUrl": "https://script.google.com/macros/s/AKfycbz2iOeenVBB1sxKVDPi0ekna5o7PVSy-g9VzmxyKGznB-NE5gXeBp2VACRAm1dsqDuKmg/exec",
+    "sheetLink": "https://docs.google.com/spreadsheets/d/17N7GHx_L3eim9EsHKn9jHFzFpPzAde47i8jGN4fK-JY/edit?gid=1794616329#gid=1794616329"
   },
   "pincodes": [],
   "coupons": [
